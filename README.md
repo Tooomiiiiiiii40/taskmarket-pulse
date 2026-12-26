@@ -47,3 +47,12 @@ The live edition is rebuilt every 15 minutes by the scheduled workflow in `.gith
 ## Licence
 
 MIT — see `LICENSE`.
+## Build the static (GitHub Pages) version
+
+The live site above is not served by the Worker directly: `build-static.mjs` renders the same page to plain HTML for GitHub Pages. To rebuild it locally:
+
+```bash
+node build-static.mjs   # writes ./site/index.html
+```
+
+No dependencies are needed — the script imports the HTML template from `worker.js`, fetches the same public Taskmarket endpoints for both chains, and writes a single self-contained `site/index.html` (plus `og.png` when present). Serve the `site/` folder with any static file server to preview it; the numbers are baked in at build time, so re-run the script to refresh them.
